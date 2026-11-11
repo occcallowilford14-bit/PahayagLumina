@@ -4,7 +4,7 @@
 
 **Developer:** Wilford Callo (BSIT-3E)
 
-### The problem in my own words
+### The problem
 
 The campus publication receives articles from student writers through email attachments. Editors sometimes have difficulty tracking which articles have already been reviewed, approved, or published. This can cause confusion and may result in unfinished or unapproved articles being published by mistake. My system will organize the article submission and review process to make publication easier and more accurate.
 
