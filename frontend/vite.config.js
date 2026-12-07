@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": {
-        target: "http://localhost/it304-3e-callo-wilford/",
+        target: "http://localhost:8080/it304-3e-callo-wilford",
         changeOrigin: true,
       },
     },
