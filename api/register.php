@@ -3,6 +3,15 @@
 
 header("Content-Type: application/json");
 
+header("Access-Control-Allow-Origin: http://localhost:5173");
+header("Access-Control-Allow-Methods: POST, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type");
+
+if ($_SERVER["REQUEST_METHOD"] === "OPTIONS") {
+    http_response_code(204);
+    exit;
+}
+
 require __DIR__ . '/db.php';
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
@@ -39,7 +48,6 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit;
 }
 
-// Public registration is for writers only.
 if ($role !== "writer") {
     http_response_code(403);
     echo json_encode([
@@ -59,7 +67,6 @@ if (strlen($password) < 8) {
 }
 
 try {
-    // Check whether the email already exists.
     $check = db()->prepare(
         "SELECT id FROM users WHERE email = ?"
     );
@@ -74,10 +81,8 @@ try {
         exit;
     }
 
-    // Securely hash the password.
     $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
-    // Insert the new writer.
     $stmt = db()->prepare(
         "INSERT INTO users (name, email, password, role)
          VALUES (?, ?, ?, ?)"
@@ -102,5 +107,3 @@ try {
         "message" => "Registration failed."
     ]);
 }
-
-

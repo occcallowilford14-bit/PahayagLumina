@@ -1,0 +1,77 @@
+
+.submit-container {
+  min-height: 80vh;
+  padding: 40px 20px;
+  background: #f1f5f9;
+}
+
+.submit-card {
+  max-width: 750px;
+  margin: auto;
+  padding: 35px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.submit-card h1 {
+  color: #183b56;
+  margin-bottom: 10px;
+}
+
+.submit-card p {
+  color: #64748b;
+}
+
+.submit-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.submit-card label {
+  margin: 15px 0 8px;
+  color: #183b56;
+  font-weight: 600;
+}
+
+.submit-card input,
+.submit-card select,
+.submit-card textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.submit-card textarea {
+  resize: vertical;
+}
+
+.submit-card button {
+  margin-top: 22px;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #176b87;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submit-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.submit-message {
+  margin-top: 15px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: #176b87;
+  text-decoration: none;
+}

@@ -2,6 +2,17 @@
 <?php
 
 header("Content-Type: application/json");
+header("Access-Control-Allow-Origin: http://localhost:5173");
+header("Access-Control-Allow-Credentials: true");
+header("Access-Control-Allow-Methods: POST, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type");
+
+if ($_SERVER["REQUEST_METHOD"] === "OPTIONS") {
+    http_response_code(204);
+    exit;
+}
+
+session_start();
 
 require __DIR__ . '/db.php';
 
@@ -29,7 +40,6 @@ if ($email === "" || $password === "") {
 }
 
 try {
-    // Find the user using a PDO prepared statement.
     $stmt = db()->prepare(
         "SELECT id, name, email, password, role
          FROM users
@@ -37,7 +47,6 @@ try {
     );
 
     $stmt->execute([$email]);
-
     $user = $stmt->fetch();
 
     if (!$user || !password_verify($password, $user["password"])) {
@@ -49,7 +58,14 @@ try {
         exit;
     }
 
-    // Never send the password hash to the frontend.
+    // Create a secure PHP session.
+    session_regenerate_id(true);
+
+    $_SESSION["user_id"] = $user["id"];
+    $_SESSION["user_name"] = $user["name"];
+    $_SESSION["user_email"] = $user["email"];
+    $_SESSION["user_role"] = $user["role"];
+
     unset($user["password"]);
 
     echo json_encode([
@@ -59,10 +75,11 @@ try {
     ]);
 
 } catch (PDOException $e) {
+    error_log("Login database error: " . $e->getMessage());
+
     http_response_code(500);
     echo json_encode([
         "success" => false,
         "message" => "Login failed. Please try again."
     ]);
 }
-

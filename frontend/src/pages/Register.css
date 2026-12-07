@@ -1,0 +1,80 @@
+
+.register-container {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background: #10243D;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 430px;
+  background: #f5eded;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.register-card h1 {
+  text-align: center;
+  color: #031730;;
+  font-size: 27px;
+  font-family: "Playfair Display", serif;
+  margin-bottom: 8px;
+}
+
+.register-card > p {
+  text-align: center;
+  color: #9b6c07;
+  font-family: "Playfair Display", serif;
+  margin-bottom: 25px;
+}
+
+.register-card label {
+  display: block;
+  margin: 15px 0 8px;
+  font-weight: bold;
+ 
+}
+
+.register-card input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.register-card button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  background: #C6A45A;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.register-card button:hover {
+  background: #866604;
+}
+
+.register-message {
+  color: #8d640b;
+  font-size: 14px;
+}
+
+.register-login {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.register-login a {
+  color: #271e0a;
+  font-weight: bold;
+  font-family: "Playfair Display", serif;
+}

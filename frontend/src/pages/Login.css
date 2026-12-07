@@ -1,0 +1,140 @@
+
+.login-container {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background: #f1f5f9;
+  font-family: Arial, sans-serif;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.login-logo {
+  width: 60px;
+  height: 60px;
+  background: #C6A45A;
+  color: white;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  font-weight: bold;
+  margin: auto auto 15px;
+}
+
+.login-header h1 {
+  color: #10243d;
+  font-size: 27px;
+  font-family: "Playfair Display", serif;
+  margin-bottom: 8px;
+}
+
+.login-header p {
+  color: #777;
+  font-size: 14px;
+}
+
+.login-card h2 {
+  text-align: center;
+  color: #10243d;
+  margin-bottom: 8px;
+  font-family: "Playfair Display", serif;
+}
+
+.login-subtitle {
+  text-align: center;
+  color: #888;
+  font-family: "Playfair Display", serif;
+  margin-bottom: 25px;
+}
+
+.login-form-group {
+  margin-bottom: 20px;
+}
+
+.login-form-group label {
+  display: block;
+  color: #333;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.login-form-group input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.login-form-group input:focus {
+  outline: none;
+  border-color: #C6A45A;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 14px;
+  background: #C6A45A;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.login-card button:hover {
+  background: #daa83d;
+}
+
+.login-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-message {
+  color: #c0392b;
+  background: #fff0f0;
+  padding: 12px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.login-register {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 14px;
+  color: #666;
+}
+
+.login-register a {
+  color: #C6A45A;
+  font-weight: bold;
+ font-family: "Playfair Display", serif;
+}
+
+.login-success {
+  text-align: center;
+  color: #333;
+}
+
+.login-success h2 {
+  color: #C6A45A;
+}
