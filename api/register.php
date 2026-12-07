@@ -1,8 +1,9 @@
 
 <?php
+
 header("Content-Type: application/json");
 
-require_once "db.php";
+require __DIR__ . '/db.php';
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     http_response_code(405);
@@ -38,7 +39,7 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit;
 }
 
-// Public registration must not allow users to choose Editor.
+// Public registration is for writers only.
 if ($role !== "writer") {
     http_response_code(403);
     echo json_encode([
@@ -57,39 +58,49 @@ if (strlen($password) < 8) {
     exit;
 }
 
-$check = $conn->prepare("SELECT id FROM users WHERE email = ?");
-$check->bind_param("s", $email);
-$check->execute();
-$check->store_result();
+try {
+    // Check whether the email already exists.
+    $check = db()->prepare(
+        "SELECT id FROM users WHERE email = ?"
+    );
+    $check->execute([$email]);
 
-if ($check->num_rows > 0) {
-    http_response_code(409);
-    echo json_encode([
-        "success" => false,
-        "message" => "Email already registered."
+    if ($check->fetch()) {
+        http_response_code(409);
+        echo json_encode([
+            "success" => false,
+            "message" => "Email already registered."
+        ]);
+        exit;
+    }
+
+    // Securely hash the password.
+    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
+    // Insert the new writer.
+    $stmt = db()->prepare(
+        "INSERT INTO users (name, email, password, role)
+         VALUES (?, ?, ?, ?)"
+    );
+
+    $stmt->execute([
+        $name,
+        $email,
+        $hashedPassword,
+        $role
     ]);
-    exit;
-}
 
-$hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-
-$stmt = $conn->prepare(
-    "INSERT INTO users (name, email, password, role)
-     VALUES (?, ?, ?, ?)"
-);
-
-$stmt->bind_param("ssss", $name, $email, $hashedPassword, $role);
-
-if ($stmt->execute()) {
     echo json_encode([
         "success" => true,
         "message" => "Registration successful."
     ]);
-} else {
+
+} catch (PDOException $e) {
     http_response_code(500);
     echo json_encode([
         "success" => false,
         "message" => "Registration failed."
     ]);
 }
-?>
+
+

@@ -1,8 +1,9 @@
 
 <?php
+
 header("Content-Type: application/json");
 
-require_once "db.php";
+require __DIR__ . '/db.php';
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     http_response_code(405);
@@ -27,42 +28,41 @@ if ($email === "" || $password === "") {
     exit;
 }
 
-$stmt = $conn->prepare(
-    "SELECT id, name, email, password, role
-     FROM users
-     WHERE email = ?"
-);
+try {
+    // Find the user using a PDO prepared statement.
+    $stmt = db()->prepare(
+        "SELECT id, name, email, password, role
+         FROM users
+         WHERE email = ?"
+    );
 
-$stmt->bind_param("s", $email);
-$stmt->execute();
+    $stmt->execute([$email]);
 
-$result = $stmt->get_result();
+    $user = $stmt->fetch();
 
-if ($result->num_rows === 0) {
-    http_response_code(401);
+    if (!$user || !password_verify($password, $user["password"])) {
+        http_response_code(401);
+        echo json_encode([
+            "success" => false,
+            "message" => "Invalid email or password."
+        ]);
+        exit;
+    }
+
+    // Never send the password hash to the frontend.
+    unset($user["password"]);
+
+    echo json_encode([
+        "success" => true,
+        "message" => "Login successful.",
+        "user" => $user
+    ]);
+
+} catch (PDOException $e) {
+    http_response_code(500);
     echo json_encode([
         "success" => false,
-        "message" => "Invalid email or password."
+        "message" => "Login failed. Please try again."
     ]);
-    exit;
 }
 
-$user = $result->fetch_assoc();
-
-if (!password_verify($password, $user["password"])) {
-    http_response_code(401);
-    echo json_encode([
-        "success" => false,
-        "message" => "Invalid email or password."
-    ]);
-    exit;
-}
-
-unset($user["password"]);
-
-echo json_encode([
-    "success" => true,
-    "message" => "Login successful.",
-    "user" => $user
-]);
-?>

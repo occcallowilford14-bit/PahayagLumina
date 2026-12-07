@@ -1,22 +1,33 @@
 
 <?php
 
-$host = "localhost";
-$username = "root";
-$password = "";
-$database = "pahayaglumina_db";
+function db()
+{
+    static $pdo = null;
 
-$conn = new mysqli(
-    $host,
-    $username,
-    $password,
-    $database
-);
+    if ($pdo === null) {
+        $host = "localhost";
+        $database = "pahayaglumina_db";
+        $username = "root";
+        $password = "";
 
-if ($conn->connect_error) {
-    die("Database connection failed: " . $conn->connect_error);
+        try {
+            $pdo = new PDO(
+                "mysql:host=$host;dbname=$database;charset=utf8mb4",
+                $username,
+                $password,
+                [
+                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                    PDO::ATTR_EMULATE_PREPARES => false
+                ]
+            );
+        } catch (PDOException $e) {
+            http_response_code(500);
+            die("Database connection failed.");
+        }
+    }
+
+    return $pdo;
 }
 
-$conn->set_charset("utf8mb4");
-
-?>
