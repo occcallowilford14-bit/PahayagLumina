@@ -1,10 +1,3 @@
-// One place for all calls to your PHP API.
-// ALWAYS use relative paths that start with /api/ so the same code works:
-//   - locally   (Vite forwards /api to XAMPP, see vite.config.js)
-//   - staging   (https://<you>-dev.aws-deployhost.online/api/...)
-//   - production(https://<you>.aws-deployhost.online/api/...)
-// Never hard-code http://localhost/... in your React code.
-
 async function request(path, options = {}) {
   const res = await fetch(`/api/${path}`, {
     headers: { 'Content-Type': 'application/json' },
