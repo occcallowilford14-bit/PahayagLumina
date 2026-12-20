@@ -1,33 +1,31 @@
-
 <?php
 
-function db()
-{
-    static $pdo = null;
+$host = "localhost";
+$dbname = "pahayaglumina_db";
+$username = "root";
+$password = "";
 
-    if ($pdo === null) {
-        $host = "localhost";
-        $database = "pahayaglumina_db";
-        $username = "root";
-        $password = "";
+try {
+    $pdo = new PDO(
+        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
+        $username,
+        $password
+    );
 
-        try {
-            $pdo = new PDO(
-                "mysql:host=$host;dbname=$database;charset=utf8mb4",
-                $username,
-                $password,
-                [
-                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                    PDO::ATTR_EMULATE_PREPARES => false
-                ]
-            );
-        } catch (PDOException $e) {
-            http_response_code(500);
-            die("Database connection failed.");
-        }
-    }
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+    $pdo->setAttribute(PDO::ATTR_EMULATE_PREPARES, false);
 
-    return $pdo;
+} catch (PDOException $e) {
+    error_log("Database Error: " . $e->getMessage());
+
+    http_response_code(500);
+    header("Content-Type: application/json");
+
+    echo json_encode([
+        "success" => false,
+        "message" => "Database connection failed."
+    ]);
+
+    exit;
 }
-

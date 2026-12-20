@@ -1,80 +1,142 @@
-
-.register-container {
-  min-height: 80vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 40px 20px;
-  background: #10243D;
-}
-
-.register-card {
-  width: 100%;
-  max-width: 430px;
-  background: #f5eded;
-  padding: 40px;
-  border-radius: 15px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
-}
-
-.register-card h1 {
-  text-align: center;
-  color: #031730;;
-  font-size: 27px;
-  font-family: "Playfair Display", serif;
-  margin-bottom: 8px;
-}
-
-.register-card > p {
-  text-align: center;
-  color: #9b6c07;
-  font-family: "Playfair Display", serif;
-  margin-bottom: 25px;
-}
-
-.register-card label {
-  display: block;
-  margin: 15px 0 8px;
-  font-weight: bold;
- 
-}
-
-.register-card input {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
+.register-container,
+.register-container * {
   box-sizing: border-box;
 }
 
-.register-card button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 20px;
-  background: #C6A45A;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
+.register-container {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 32px 16px;
+  background: radial-gradient(ellipse at top, #264568, #10213b 75%);
+  color: #10213b;
+  font: 15px/1.5 Arial, sans-serif;
 }
 
-.register-card button:hover {
-  background: #866604;
+.register-back,
+.register-form {
+  width: min(100%, 468px);
 }
 
-.register-message {
-  color: #8d640b;
+.register-back {
+  color: #f4f6fa;
+  text-decoration: none;
   font-size: 14px;
 }
 
-.register-login {
-  text-align: center;
-  margin-top: 25px;
+.register-back:hover {
+  color: #ffdb88;
+  text-decoration: underline;
 }
 
-.register-login a {
-  color: #271e0a;
+.register-form {
+  padding: clamp(24px, 5vw, 40px);
+  background: #fff;
+  border-top: 5px solid #e7c36e;
+  border-radius: 18px;
+  box-shadow: 0 22px 60px #04122555;
+}
+
+.register-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font: bold 23px Georgia, serif;
+}
+
+.register-brand svg {
+  color: #a7771b;
+}
+
+.register-form h1 {
+  margin: 16px 0 26px;
+  font: bold clamp(24px, 5vw, 30px)/1.2 Georgia, serif;
+  text-align: center;
+  letter-spacing: -0.6px;
+}
+
+.register-form label {
+  display: block;
+  margin: 18px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.register-form input {
+  width: 100%;
+  margin: 0;
+  padding: 13px 14px;
+  background: #f8fafc;
+  color: #10213b;
+  font: 16px/1.35 Arial, sans-serif;
+  border: 1px solid #bac6d5;
+  border-radius: 8px;
+}
+
+.register-form input::placeholder {
+  color: #627084;
+}
+
+.register-form input:focus {
+  background: white;
+  border-color: #8f691e;
+  outline: 3px solid #e7c36e66;
+}
+
+.register-form small {
+  display: block;
+  margin-top: 6px;
+  color: #526179;
+}
+
+.register-form button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 24px;
+  border: 0;
+  border-radius: 8px;
+  background: #e7c36e;
+  color: #10213b;
+  font: bold 16px Arial, sans-serif;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+
+.register-form button:hover:not(:disabled) {
+  background: #f3d184;
+}
+
+.register-form button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.register-form p {
+  margin: 22px 0 0;
+  color: #526179;
+  text-align: center;
+  font-size: 14px;
+}
+
+.register-form .register-message {
+  padding: 12px;
+  background: #eff4fa;
+  border-radius: 8px;
+  color: #17365d;
+}
+
+.register-form a {
+  color: #17365d;
   font-weight: bold;
-  font-family: "Playfair Display", serif;
+  text-underline-offset: 3px;
+}
+
+.register-container :is(a, button):focus-visible {
+  outline: 3px solid #779bce;
+  outline-offset: 4px;
 }

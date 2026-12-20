@@ -1,107 +1,125 @@
+import { API_URL } from "../api.js";
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Register.css";
 
-const API_URL = "http://localhost:8080/it304-3e-callo-wilford/api/register.php";
 function Register() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const navigate = useNavigate();
+
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    password: ""
+  });
+
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleRegister = async (e) => {
+  const handleChange = (e) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setMessage("");
+    setLoading(true);
 
     try {
-      setLoading(true);
-
-      const response = await fetch(API_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          password,
-          role: "writer",
-        }),
-      });
+      const response = await fetch(
+        API_URL + "register.php",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(form)
+        }
+      );
 
       const data = await response.json();
 
-      if (!response.ok || !data.success) {
+      if (data.success) {
+        setMessage(data.message);
+        setForm({ name: "", email: "", password: "" });
+
+        setTimeout(() => navigate("/login"), 1500);
+      } else {
         setMessage(data.message || "Registration failed.");
-        return;
       }
-
-      setMessage("Registration successful! You can now log in.");
-
-      setName("");
-      setEmail("");
-      setPassword("");
-
     } catch (error) {
-      console.error("Registration connection error:", error);
-      setMessage("Connection error: " + error.message);
-
+      setMessage("Cannot connect to the server.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="register-container">
-      <div className="register-card">
-        <h1>PahayagLumina</h1>
-        <p>Create your writer account</p>
+    <main className="register-container">
+      <Link to="/articles" className="register-back">← Back to articles</Link>
+      <form className="register-form" onSubmit={handleSubmit}>
+        <div className="register-brand">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true">
+            <path d="M3 29 7 12 18 8l6 6-4 11Z M3 29l9-9 M17 7l4-4 8 8-4 4Z" />
+            <circle cx="14" cy="18" r="2.7" />
+          </svg>
+          PahayagLumina
+        </div>
+        <h1>Create your writer account</h1>
 
-        <form onSubmit={handleRegister}>
-          <label>Full Name</label>
-          <input
-            type="text"
-            placeholder="Enter your full name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            required
-          />
+        <label htmlFor="register-name">Full name</label>
+        <input
+          id="register-name"
+          autoComplete="name"
+          type="text"
+          name="name"
+          value={form.name}
+          onChange={handleChange}
+          placeholder="Enter your full name"
+          required
+        />
 
-          <label>Email Address</label>
-          <input
-            type="email"
-            placeholder="Enter your email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
+        <label htmlFor="register-email">Email address</label>
+        <input
+          id="register-email"
+          autoComplete="email"
+          type="email"
+          name="email"
+          value={form.email}
+          onChange={handleChange}
+          placeholder="Enter your email"
+          required
+        />
 
-          <label>Password</label>
-          <input
-            type="password"
-            placeholder="At least 8 characters"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            minLength={8}
-            required
-          />
+        <label htmlFor="register-password">Password</label>
+        <input
+          id="register-password"
+          autoComplete="new-password"
+          aria-describedby="password-hint"
+          type="password"
+          name="password"
+          value={form.password}
+          onChange={handleChange}
+          placeholder="Create a password"
+          minLength="8"
+          required
+        />
 
-          {message && (
-            <p className="register-message">{message}</p>
-          )}
+        <small id="password-hint">Use at least 8 characters.</small>
+        {message && <p className="register-message" role="status">{message}</p>}
 
-          <button type="submit" disabled={loading}>
-            {loading ? "PLEASE WAIT..." : "REGISTER"}
-          </button>
-        </form>
+        <button type="submit" disabled={loading}>
+          {loading ? "Creating account…" : "Create account"}
+        </button>
 
-        <p className="register-login">
-          Already have an account? <Link to="/login">Login here</Link>
+        <p>
+          Already have an account? <Link to="/login">Log in</Link>
         </p>
-      </div>
-    </div>
+      </form>
+    </main>
   );
 }
 

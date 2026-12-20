@@ -1,4 +1,3 @@
-
 <?php
 
 header("Content-Type: application/json");
@@ -6,7 +5,7 @@ header("Content-Type: application/json");
 require __DIR__ . '/db.php';
 
 try {
-    db();
+    $pdo->query('SELECT 1');
 
     echo json_encode([
         "success" => true,

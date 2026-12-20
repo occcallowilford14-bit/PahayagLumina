@@ -1,50 +1,62 @@
+import { API_URL } from "../api.js";
 
 import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import "./Login.css";
-import { useNavigate } from "react-router-dom";
-
-const API_URL = "http://localhost:8080/it304-3e-callo-wilford/api/login.php";
 
 function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [user, setUser] = useState(null);
   const navigate = useNavigate();
 
-  const handleLogin = async (e) => {
+  const [form, setForm] = useState({
+    email: "",
+    password: ""
+  });
+
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (e) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setMessage("");
+    setLoading(true);
 
     try {
-      setLoading(true);
-
-      const response = await fetch(API_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email: email,
-          password: password,
-        }),
-      });
+      const response = await fetch(
+        API_URL + "login.php",
+        {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(form)
+        }
+      );
 
       const data = await response.json();
 
-      if (!response.ok || !data.success) {
+      if (data.success) {
+        const user = data.user;
+
+        if (user.role === "writer") {
+          navigate("/writer-dashboard");
+        } else if (user.role === "editor") {
+          navigate("/editor-dashboard");
+        } else {
+          setMessage("Unknown account role.");
+        }
+      } else {
         setMessage(data.message || "Login failed.");
-        return;
       }
-
-      setUser(data.user);
-       navigate("/writer-dashboard");
-
-
     } catch (error) {
-      console.error("Login error:", error);
-      setMessage("Cannot connect to PHP server.");
+      setMessage("Cannot connect to the server.");
     } finally {
       setLoading(false);
     }
@@ -53,70 +65,54 @@ function Login() {
   return (
     <div className="login-container">
       <div className="login-card">
+        <div className="login-logo">P</div>
 
-        <div className="login-header">
-          <div className="login-logo">P</div>
-          <h1>PahayagLumina</h1>
-          <p>Campus Paper Workflow System</p>
+        <h1>PahayagLumina</h1>
+        <p className="login-subtitle">CAMPUS PAPER WORKFLOW SYSTEM</p>
+
+        <div className="login-heading">
+          <h2>Welcome Back!</h2>
+          <p>Sign in to your account to continue.</p>
         </div>
 
-        {user ? (
-          <div className="login-success">
-            <h2>Welcome, {user.name}!</h2>
-            <p>You have successfully logged in.</p>
-            <p>Email: {user.email}</p>
-            <p>Role: {user.role}</p>
+        <form className="login-form" onSubmit={handleSubmit}>
+          <label htmlFor="email">Email Address</label>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            placeholder="Enter your email"
+            value={form.email}
+            onChange={handleChange}
+            required
+          />
 
-            <button onClick={() => setUser(null)}>
-              Logout
-            </button>
-          </div>
-        ) : (
-          <form onSubmit={handleLogin}>
-            <h2>Welcome Back!</h2>
-            <p className="login-subtitle">
-              Sign in to your account
-            </p>
+          <label htmlFor="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            value={form.password}
+            onChange={handleChange}
+            required
+          />
 
-            <div className="login-form-group">
-              <label>Email Address</label>
-              <input
-                type="email"
-                placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
+          {message && <p className="login-message">{message}</p>}
 
-            <div className="login-form-group">
-              <label>Password</label>
-              <input
-                type="password"
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-            </div>
+          <button type="submit" disabled={loading}>
+            {loading ? "LOGGING IN..." : "LOGIN"}
+          </button>
 
-            {message && (
-              <div className="login-message">
-                {message}
-              </div>
-            )}
+          <p className="register-text">
+            Don't have an account? <Link to="/register">Register here</Link>
+          </p>
+          <p className="register-text"><Link to="/articles">Read published articles</Link></p>
+        </form>
 
-            <button type="submit" disabled={loading}>
-              {loading ? "PLEASE WAIT..." : "LOGIN"}
-            </button>
-
-            <p className="login-register">
-              Don't have an account?{" "}
-              <a href="/register">Register here</a>
-            </p>
-          </form>
-        )}
-
+        <div className="login-footer">
+          Every Story Deserves To Be Heard.
+        </div>
       </div>
     </div>
   );

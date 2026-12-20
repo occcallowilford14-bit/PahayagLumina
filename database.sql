@@ -33,7 +33,7 @@ CREATE TABLE articles (
     status ENUM(
         'Draft',
         'For Review',
-        'Revision Needed',
+        'For Revision',
         'Approved',
         'Published'
     ) DEFAULT 'Draft',

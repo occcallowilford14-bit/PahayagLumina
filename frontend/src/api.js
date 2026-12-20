@@ -1,14 +1,16 @@
 
-const API_BASE_URL =
-  "http://localhost:8080/it304-3e-callo-wilford/api";
+export const API_URL = import.meta.env.DEV
+  ? "/api/"
+  : (import.meta.env.VITE_API_URL || "/it304-3e-callo-wilford/api").replace(/\/+$/, "") + "/";
 
 async function request(path, options = {}) {
- const res = await fetch(`${API_BASE_URL}/${path}`, {
-  credentials: "include",
+  const res = await fetch(`${API_URL}${path}`, {
+    credentials: "include",
+    ...options,
     headers: {
       "Content-Type": "application/json",
+      ...options.headers,
     },
-    ...options,
   });
 
   const data = await res.json().catch(() => ({}));

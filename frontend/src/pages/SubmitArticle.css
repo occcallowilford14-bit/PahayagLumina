@@ -1,77 +1,294 @@
 
-.submit-container {
-  min-height: 80vh;
-  padding: 40px 20px;
-  background: #f1f5f9;
-}
+/* ========================================
+   PAHAYAGLUMINA - ROYAL BLUE & GOLD THEME
+======================================== */
 
-.submit-card {
-  max-width: 750px;
-  margin: auto;
-  padding: 35px;
-  background: white;
-  border-radius: 15px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-}
-
-.submit-card h1 {
-  color: #183b56;
-  margin-bottom: 10px;
-}
-
-.submit-card p {
-  color: #64748b;
-}
-
-.submit-card form {
-  display: flex;
-  flex-direction: column;
-}
-
-.submit-card label {
-  margin: 15px 0 8px;
-  color: #183b56;
-  font-weight: 600;
-}
-
-.submit-card input,
-.submit-card select,
-.submit-card textarea {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font: inherit;
+* {
   box-sizing: border-box;
 }
 
-.submit-card textarea {
-  resize: vertical;
+.submit-container {
+  min-height: 100vh;
+  width: 100%;
+  padding: 55px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: linear-gradient(135deg, #071a35, #102e57, #183d68);
+  font-family: Arial, Helvetica, sans-serif;
+  color: #172b46;
 }
 
-.submit-card button {
-  margin-top: 22px;
-  padding: 14px;
-  border: none;
-  border-radius: 8px;
-  background: #176b87;
-  color: white;
-  font-weight: bold;
+/* FORM CARD */
+
+.submit-form {
+  width: 100%;
+  max-width: 850px;
+  padding: 45px 50px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #d6b45b;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+  animation: formAppear 0.5s ease;
+}
+
+.submit-form::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(90deg, #b88a25, #f5d77b, #b88a25);
+}
+
+/* HEADINGS */
+
+.submit-form h1 {
+  margin: 0 0 8px;
+  color: #102e57;
+  font-size: 31px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.submit-form h2 {
+  margin: 25px 0 8px;
+  color: #173b68;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.submit-form > p {
+  margin: 0 0 30px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* LABELS */
+
+.submit-form label {
+  display: block;
+  margin: 22px 0 9px;
+  color: #173b68;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* INPUTS */
+
+.submit-form input,
+.submit-form select,
+.submit-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #d5dce6;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #172b46;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.submit-form input,
+.submit-form select {
+  min-height: 49px;
+}
+
+.submit-form textarea {
+  min-height: 250px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.submit-form input::placeholder,
+.submit-form textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* GOLD FOCUS EFFECT */
+
+.submit-form input:focus,
+.submit-form select:focus,
+.submit-form textarea:focus {
+  border-color: #c49a35;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.16);
+}
+
+.submit-form select {
   cursor: pointer;
 }
 
-.submit-card button:disabled {
-  opacity: 0.6;
+.submit-form select:disabled {
   cursor: not-allowed;
+  opacity: 0.65;
 }
+
+/* MESSAGES */
 
 .submit-message {
-  margin-top: 15px;
+  margin: 18px 0;
+  padding: 13px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
-.back-link {
+.submit-message.success {
+  color: #166534;
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+}
+
+.submit-message.error {
+  color: #991b1b;
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+}
+
+/* BUTTONS */
+
+.submit-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.submit-actions button {
+  flex: 1;
+  min-height: 51px;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* SAVE DRAFT - BLUE */
+
+.submit-actions button:first-child {
+  background: #173b68;
+  color: #ffffff;
+  border: 1px solid #173b68;
+}
+
+.submit-actions button:first-child:hover:not(:disabled) {
+  background: #0c274a;
+  transform: translateY(-2px);
+}
+
+/* SUBMIT FOR REVIEW - GOLD */
+
+.submit-actions button:last-child {
+  background: linear-gradient(135deg, #b88a25, #e3c36b);
+  color: #102e57;
+  border: 1px solid #c49a35;
+  box-shadow: 0 5px 14px rgba(184, 138, 37, 0.2);
+}
+
+.submit-actions button:last-child:hover:not(:disabled) {
+  background: linear-gradient(135deg, #a77a19, #d7b653);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(184, 138, 37, 0.3);
+}
+
+/* DISABLED BUTTONS */
+
+.submit-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* BACK TO DASHBOARD */
+
+.submit-form > a {
   display: inline-block;
-  margin-top: 20px;
-  color: #176b87;
+  margin-top: 25px;
+  color: #a77a19;
+  font-size: 14px;
+  font-weight: 700;
   text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.submit-form > a:hover {
+  color: #102e57;
+  text-decoration: underline;
+}
+
+/* ANIMATION */
+
+@keyframes formAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+  .submit-container {
+    padding: 30px 16px;
+  }
+
+  .submit-form {
+    padding: 35px 28px;
+  }
+
+  .submit-form h1 {
+    font-size: 26px;
+  }
+
+  .submit-form h2 {
+    font-size: 22px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .submit-container {
+    padding: 18px 12px;
+  }
+
+  .submit-form {
+    padding: 30px 20px;
+    border-radius: 13px;
+  }
+
+  .submit-form h1 {
+    font-size: 24px;
+  }
+
+  .submit-form h2 {
+    font-size: 20px;
+  }
+
+  .submit-actions {
+    flex-direction: column;
+  }
+
+  .submit-actions button {
+    width: 100%;
+  }
+
+  .submit-form textarea {
+    min-height: 200px;
+  }
 }
